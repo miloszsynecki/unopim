@@ -30,6 +30,7 @@
         "dekordom/alerting": "^1.0",
         "dekordom/allegro": "^1.0",
         "dekordom/orders": "^1.0",
+        "dekordom/presta": "^1.0",
         "dekordom/shipping": "^1.0",
         "dekordom/symfonia": "^1.0",
         "diglactic/laravel-breadcrumbs": "^10.0",

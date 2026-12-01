@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1e5b44ea849e19754453f652b76feb39",
+    "content-hash": "8aa1772358cf22a8a944b5b51cb8e88d",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -946,6 +946,40 @@
                 "proprietary"
             ],
             "description": "Unified multi-channel order console (read model) for UnoPim.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/presta",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/presta",
+                "reference": "6842a90cf68b7ad001c4e102635da44d8105c1f6"
+            },
+            "require": {
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Presta\\Providers\\PrestaServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Presta\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "PrestaShop orders for UnoPim: pull shop orders into the Orders console (read-only).",
             "transport-options": {
                 "symlink": true,
                 "relative": true
