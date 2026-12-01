@@ -79,3 +79,4 @@ tests/e2e-pw/.secrets.local
 
 # local verification stamp written by unopim-verify; never committed
 /.verify-stamp
+/public/themes/prestashop
