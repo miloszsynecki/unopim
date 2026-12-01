@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b69964d8bdcc8ddfc78354e5fbb31b95",
+    "content-hash": "1e5b44ea849e19754453f652b76feb39",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -10925,6 +10925,36 @@
                 "source": "https://github.com/ua-parser/uap-php/tree/v3.10.0"
             },
             "time": "2025-07-17T15:43:24+00:00"
+        },
+        {
+            "name": "unopim/prestashop",
+            "version": "1.2.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/prestashop",
+                "reference": "24bd3b068c384a666f7969e63929eb070a367b5c"
+            },
+            "require": {
+                "php": "^8.4.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Webkul\\Prestashop\\Providers\\PrestashopServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Webkul\\Prestashop\\": "src/"
+                }
+            },
+            "description": "Unopim integration package to syncronize data between prestashop and unopim",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "vlucas/phpdotenv",

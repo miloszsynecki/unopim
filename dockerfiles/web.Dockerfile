@@ -98,6 +98,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . .
 COPY --from=composer /app/vendor ./vendor
+# Bought PrestaShop connector (pim-hub packages/prestashop, M2.2): its built
+# admin assets are published here instead of `php artisan prestashop:install`.
+COPY --from=pimhub packages/prestashop/publishable/ public/themes/prestashop/
 
 RUN touch vendor/composer/installed.json
 
