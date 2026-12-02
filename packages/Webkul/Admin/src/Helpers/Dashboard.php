@@ -80,6 +80,16 @@ class Dashboard
     }
 
     /**
+     * Invalidate every dashboard cache entry, for writes that bypass the model
+     * observers (imports, bulk edits, completeness recalculation, demo seeding).
+     */
+    public static function invalidateAllCache(): void
+    {
+        self::invalidateProductCache();
+        self::invalidateConfigurationCache();
+    }
+
+    /**
      * This method calculates and returns the total number of various catalog entities.
      *
      * @return array An associative array containing the total count of each catalog entity.
@@ -262,7 +272,7 @@ class Dashboard
      */
     public function getChannelReadiness()
     {
-        return Cache::remember('dashboard.channel_readiness', self::CACHE_TTL, function () {
+        $readiness = Cache::remember('dashboard.channel_readiness', self::CACHE_TTL, function () {
             if (! Schema::hasTable('product_completeness')) {
                 return [];
             }
@@ -286,6 +296,13 @@ class Dashboard
                 'percentage' => $row->total > 0 ? round(($row->ready / $row->total) * 100) : 0,
             ])->toArray();
         });
+
+        $labelsByCode = $this->channel->getLabelsByCode();
+
+        return array_map(fn (array $row) => [
+            ...$row,
+            'label' => $labelsByCode[$row['channel']] ?? "[{$row['channel']}]",
+        ], $readiness);
     }
 
     /**
