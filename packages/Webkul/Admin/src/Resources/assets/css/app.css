@@ -48,6 +48,9 @@
 
     /* Brand ramp is constant; only status + categorical chart hues shift for dark. */
     .dark {
+        /* Dekordom theme: the slate primary is too dark for chart marks on graphite. */
+        --chart-1: rgb(var(--c-primary-400));
+
         --c-success: 52 211 153;
         --c-warning: 251 191 36;
         --c-danger: 248 113 113;
@@ -1163,5 +1166,10 @@ body.unsaved-bar-open .ap-launcher {
 @layer components {
     #unopim-sidebar [data-menu-item].active > a {
         box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+    }
+
+    /* Page-load bar: colour is inline in plugins/navigation.js. */
+    #ajax-nav-progress {
+        background: rgb(var(--c-accent)) !important;
     }
 }

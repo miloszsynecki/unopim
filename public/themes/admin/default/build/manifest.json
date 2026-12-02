@@ -239,7 +239,7 @@
     "src": "node_modules/@fontsource/inter/files/inter-vietnamese-700-normal.woff2"
   },
   "src/Resources/assets/css/app.css": {
-    "file": "assets/app-CvF4IGZT.css",
+    "file": "assets/app-DT_Cwa2-.css",
     "src": "src/Resources/assets/css/app.css",
     "isEntry": true
   },
@@ -264,35 +264,35 @@
     "src": "src/Resources/assets/images/icon-add-product.svg"
   },
   "src/Resources/assets/images/icon-attribute.svg": {
-    "file": "assets/icon-attribute-Bw_LtSGv.svg",
+    "file": "assets/icon-attribute-mHGJwlQQ.svg",
     "src": "src/Resources/assets/images/icon-attribute.svg"
   },
   "src/Resources/assets/images/icon-categories.svg": {
-    "file": "assets/icon-categories-yrmfMUh2.svg",
+    "file": "assets/icon-categories-Mbph07IJ.svg",
     "src": "src/Resources/assets/images/icon-categories.svg"
   },
   "src/Resources/assets/images/icon-channel.svg": {
-    "file": "assets/icon-channel-BPIiFNAX.svg",
+    "file": "assets/icon-channel-BRw_0uR3.svg",
     "src": "src/Resources/assets/images/icon-channel.svg"
   },
   "src/Resources/assets/images/icon-currency.svg": {
-    "file": "assets/icon-currency-CQ98tJ_8.svg",
+    "file": "assets/icon-currency-DoT6zUeu.svg",
     "src": "src/Resources/assets/images/icon-currency.svg"
   },
   "src/Resources/assets/images/icon-families.svg": {
-    "file": "assets/icon-families-Bb0GNP4M.svg",
+    "file": "assets/icon-families-DTHo27Q4.svg",
     "src": "src/Resources/assets/images/icon-families.svg"
   },
   "src/Resources/assets/images/icon-groups.svg": {
-    "file": "assets/icon-groups-ikN4iL5x.svg",
+    "file": "assets/icon-groups-ZUV0rL10.svg",
     "src": "src/Resources/assets/images/icon-groups.svg"
   },
   "src/Resources/assets/images/icon-locale.svg": {
-    "file": "assets/icon-locale-eUng-xdH.svg",
+    "file": "assets/icon-locale-fWFD13p8.svg",
     "src": "src/Resources/assets/images/icon-locale.svg"
   },
   "src/Resources/assets/images/icon-products.svg": {
-    "file": "assets/icon-products-DekXdJvQ.svg",
+    "file": "assets/icon-products-Bb9mn70M.svg",
     "src": "src/Resources/assets/images/icon-products.svg"
   },
   "src/Resources/assets/images/logo.svg": {
@@ -300,7 +300,7 @@
     "src": "src/Resources/assets/images/logo.svg"
   },
   "src/Resources/assets/images/placeholder.svg": {
-    "file": "assets/placeholder-GKECig5N.svg",
+    "file": "assets/placeholder-CdCUBtcV.svg",
     "src": "src/Resources/assets/images/placeholder.svg"
   },
   "src/Resources/assets/images/product-placeholders/front.svg": {
@@ -328,7 +328,7 @@
     "src": "src/Resources/assets/images/product-placeholders/zoom.svg"
   },
   "src/Resources/assets/images/spinner.svg": {
-    "file": "assets/spinner-DWDyD8Tr.svg",
+    "file": "assets/spinner-DXsjqq9X.svg",
     "src": "src/Resources/assets/images/spinner.svg"
   },
   "src/Resources/assets/images/square-logo.svg": {
