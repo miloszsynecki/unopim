@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Nu există înregistrări disponibile.',
                 'no-records-filtered'  => 'Niciun rezultat nu corespunde filtrelor aplicate.',
                 'thumbnail'            => 'Miniatură',
+                'variants'             => 'Variante',
             ],
             'manage-columns' => [
                 'title'             => 'Gestionați coloanele',

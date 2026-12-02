@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Нет записей.',
                 'no-records-filtered'  => 'Нет записей, соответствующих применённым фильтрам.',
                 'thumbnail'            => 'Миниатюра',
+                'variants'             => 'Варианты',
             ],
             'manage-columns' => [
                 'title'             => 'Управление столбцами',

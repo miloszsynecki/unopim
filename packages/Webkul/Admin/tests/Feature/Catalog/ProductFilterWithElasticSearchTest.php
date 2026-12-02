@@ -144,7 +144,9 @@ it('should filter products by type using Elasticsearch', function () {
                 'constant_score' => [
                     'filter' => [
                         'bool' => [
-                            'filter' => [
+                            // variants are folded under their parent in the list (M2.11)
+                            'must_not' => [['exists' => ['field' => 'parent_id']]],
+                            'filter'   => [
                                 [
                                     'terms' => [
                                         'type' => [ProductType::Simple->value],
@@ -199,7 +201,9 @@ it('should filter products by attribute family using Elasticsearch', function ()
                 'constant_score' => [
                     'filter' => [
                         'bool' => [
-                            'filter' => [
+                            // variants are folded under their parent in the list (M2.11)
+                            'must_not' => [['exists' => ['field' => 'parent_id']]],
+                            'filter'   => [
                                 [
                                     'terms' => [
                                         'attribute_family_id' => [1],
@@ -383,7 +387,9 @@ it('should filter products by created_at using Elasticsearch', function () {
                 'constant_score' => [
                     'filter' => [
                         'bool' => [
-                            'filter' => [
+                            // variants are folded under their parent in the list (M2.11)
+                            'must_not' => [['exists' => ['field' => 'parent_id']]],
+                            'filter'   => [
                                 [
                                     'range' => [
                                         'created_at' => [
@@ -442,7 +448,9 @@ it('should filter products by updated_at using Elasticsearch', function () {
                 'constant_score' => [
                     'filter' => [
                         'bool' => [
-                            'filter' => [
+                            // variants are folded under their parent in the list (M2.11)
+                            'must_not' => [['exists' => ['field' => 'parent_id']]],
+                            'filter'   => [
                                 [
                                     'range' => [
                                         'updated_at' => [

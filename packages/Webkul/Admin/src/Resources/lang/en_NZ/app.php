@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'No Records Available.',
                 'no-records-filtered'  => 'No records match the filters you applied.',
                 'thumbnail'            => 'Thumbnail',
+                'variants'             => 'Variants',
             ],
             'manage-columns' => [
                 'title'             => 'Manage columns',

@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'لا توجد سجلات متاحة.',
                 'no-records-filtered'  => 'لا توجد سجلات تطابق عوامل التصفية المطبَّقة.',
                 'thumbnail'            => 'صورة مصغرة',
+                'variants'             => 'المتغيرات',
             ],
             'manage-columns' => [
                 'title'             => 'إدارة الأعمدة',

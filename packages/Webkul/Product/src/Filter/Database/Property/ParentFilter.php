@@ -14,7 +14,7 @@ class ParentFilter extends AbstractPropertyFilter
 
     public function __construct(
         array $supportedProperties = [self::PROPERTY],
-        array $allowedOperators = [FilterOperators::IN, FilterOperators::CONTAINS]
+        array $allowedOperators = [FilterOperators::IN, FilterOperators::CONTAINS, FilterOperators::IS_NULL]
     ) {
         $this->allowedOperators = $allowedOperators;
         $this->supportedProperties = $supportedProperties;
@@ -45,6 +45,9 @@ class ParentFilter extends AbstractPropertyFilter
             FilterOperators::CONTAINS => $this->queryBuilder->whereIn(
                 sprintf('%s.%s', $this->getSearchTablePath($options), 'parent_id'),
                 $this->getParentIdsBySkus($value, $options)
+            ),
+            FilterOperators::IS_NULL => $this->queryBuilder->whereNull(
+                sprintf('%s.%s', $this->getSearchTablePath($options), 'parent_id')
             ),
             default => $this,
         };

@@ -2757,6 +2757,7 @@ return [
                 'no-records-available' => 'Aucun enregistrement disponible.',
                 'no-records-filtered'  => 'Aucun enregistrement ne correspond aux filtres appliqués.',
                 'thumbnail'            => 'Miniature',
+                'variants'             => 'Variantes',
             ],
             'manage-columns' => [
                 'title'             => 'Gérer les colonnes',

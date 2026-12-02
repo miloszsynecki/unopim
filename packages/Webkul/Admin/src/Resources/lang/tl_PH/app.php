@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Walang Magagamit na Tala.',
                 'no-records-filtered'  => 'Walang tumutugmang record sa mga filter na inilapat.',
                 'thumbnail'            => 'Thumbnail',
+                'variants'             => 'Mga variant',
             ],
             'manage-columns' => [
                 'title'             => 'Pamahalaan ang mga kolum',

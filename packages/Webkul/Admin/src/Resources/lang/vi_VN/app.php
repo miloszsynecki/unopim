@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Không có bản ghi nào.',
                 'no-records-filtered'  => 'Không có bản ghi nào khớp với bộ lọc đã áp dụng.',
                 'thumbnail'            => 'Hình thu nhỏ',
+                'variants'             => 'Biến thể',
             ],
             'manage-columns' => [
                 'title'             => 'Quản lý cột',

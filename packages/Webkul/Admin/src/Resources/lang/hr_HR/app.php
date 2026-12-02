@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'Nema dostupnih zapisa.',
                 'no-records-filtered'  => 'Nijedan zapis ne odgovara primijenjenim filtrima.',
                 'thumbnail'            => 'Minijatura',
+                'variants'             => 'Varijante',
             ],
             'manage-columns' => [
                 'title'             => 'Upravljanje stupcima',

@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Записів немає.',
                 'no-records-filtered'  => 'Немає записів, що відповідають застосованим фільтрам.',
                 'thumbnail'            => 'Мініатюра',
+                'variants'             => 'Варіанти',
             ],
             'manage-columns' => [
                 'title'             => 'Керувати колонками',

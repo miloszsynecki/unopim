@@ -14,7 +14,7 @@ class ParentFilter extends AbstractPropertyFilter
 
     public function __construct(
         array $supportedProperties = [self::PROPERTY],
-        array $allowedOperators = [FilterOperators::IN, FilterOperators::CONTAINS]
+        array $allowedOperators = [FilterOperators::IN, FilterOperators::CONTAINS, FilterOperators::IS_NULL]
     ) {
         $this->allowedOperators = $allowedOperators;
         $this->supportedProperties = $supportedProperties;
@@ -48,6 +48,10 @@ class ParentFilter extends AbstractPropertyFilter
                 ];
 
                 $this->queryBuilder->where($clause);
+                break;
+
+            case FilterOperators::IS_NULL:
+                $this->queryBuilder->whereNot(['exists' => ['field' => 'parent_id']]);
                 break;
         }
 

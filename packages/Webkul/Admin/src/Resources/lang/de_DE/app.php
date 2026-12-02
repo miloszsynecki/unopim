@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'Keine Datensätze verfügbar.',
                 'no-records-filtered'  => 'Keine Datensätze entsprechen den angewendeten Filtern.',
                 'thumbnail'            => 'Miniaturansicht',
+                'variants'             => 'Varianten',
             ],
             'manage-columns' => [
                 'title'             => 'Spalten verwalten',

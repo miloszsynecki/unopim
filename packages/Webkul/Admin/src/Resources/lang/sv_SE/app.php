@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Inga poster tillgängliga.',
                 'no-records-filtered'  => 'Inga poster matchar de filter du har använt.',
                 'thumbnail'            => 'Miniatyr',
+                'variants'             => 'Varianter',
             ],
             'manage-columns' => [
                 'title'             => 'Hantera kolumner',

@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Kayıt Bulunamadı.',
                 'no-records-filtered'  => 'Uygulanan filtrelerle eşleşen kayıt yok.',
                 'thumbnail'            => 'Küçük resim',
+                'variants'             => 'Varyantlar',
             ],
             'manage-columns' => [
                 'title'             => 'Sütunları yönet',

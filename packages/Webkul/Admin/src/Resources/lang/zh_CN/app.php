@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => '没有可用的记录。',
                 'no-records-filtered'  => '没有符合所选筛选条件的记录。',
                 'thumbnail'            => '缩略图',
+                'variants'             => '变体',
             ],
             'manage-columns' => [
                 'title'             => '管理列',

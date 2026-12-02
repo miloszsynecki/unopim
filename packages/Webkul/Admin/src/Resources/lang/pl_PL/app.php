@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Brak dostępnych rekordów.',
                 'no-records-filtered'  => 'Żaden rekord nie pasuje do zastosowanych filtrów.',
                 'thumbnail'            => 'Miniatura',
+                'variants'             => 'Warianty',
             ],
             'manage-columns' => [
                 'title'             => 'Zarządzaj kolumnami',
