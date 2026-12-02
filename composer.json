@@ -35,7 +35,7 @@
         "dekordom/symfonia": "^1.0",
         "diglactic/laravel-breadcrumbs": "^10.0",
         "elasticsearch/elasticsearch": "^8.17",
-        "enshrined/svg-sanitize": "^0.22.0",
+        "enshrined/svg-sanitize": "^1.0.0",
         "guzzlehttp/guzzle": "^7.0.1",
         "intervention/image": "^4.1.2",
         "kalnoy/nestedset": "^7.0",
