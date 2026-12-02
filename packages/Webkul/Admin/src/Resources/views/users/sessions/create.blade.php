@@ -15,13 +15,13 @@
                 @else
                     {{-- Default UnoPim logo — swaps with the theme. --}}
                     <img
-                        class="h-10 w-max dark:hidden"
+                        class="h-20 w-auto dark:hidden"
                         src="{{ unopim_asset('images/logo.svg') }}"
                         alt="{{ config('app.name') }}"
                     />
 
                     <img
-                        class="h-10 w-max hidden dark:block"
+                        class="h-20 w-auto hidden dark:block"
                         src="{{ unopim_asset('images/dark_logo.svg') }}"
                         alt="{{ config('app.name') }}"
                     />

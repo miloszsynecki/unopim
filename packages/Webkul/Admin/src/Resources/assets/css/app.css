@@ -10,24 +10,28 @@
 @tailwind utilities;
 
 /* Design tokens: single source for brand + status colour. R G B channels so
-   `/opacity` modifiers work. Re-skin by overriding a token, e.g. --c-primary-600. */
+   `/opacity` modifiers work. Re-skin by overriding a token, e.g. --c-primary-600.
+   Dekordom theme (UI.1): graphite/slate ramp from dywania.pl, brand red as accent. */
 @layer base {
     :root {
-        --c-primary-50: 245 243 255;
-        --c-primary-100: 237 233 254;
-        --c-primary-200: 221 214 254;
-        --c-primary-300: 196 181 253;
-        --c-primary-400: 167 139 250;
-        --c-primary-500: 139 92 246;
-        --c-primary-600: 124 58 237;
-        --c-primary-700: 109 40 217;
-        --c-primary-800: 91 33 182;
-        --c-primary-900: 76 29 149;
+        --c-primary-50: 240 244 247;
+        --c-primary-100: 227 234 239;
+        --c-primary-200: 203 214 222;
+        --c-primary-300: 169 185 197;
+        --c-primary-400: 140 160 176;
+        --c-primary-500: 94 116 136;
+        --c-primary-600: 45 65 86;
+        --c-primary-700: 35 52 71;
+        --c-primary-800: 27 40 54;
+        --c-primary-900: 20 29 39;
 
         --c-success: 16 185 129;
         --c-warning: 245 158 11;
         --c-danger: 239 68 68;
         --c-info: 12 140 233;
+
+        /* Dekordom brand red (logo, dywania.pl): accents only, never actions. */
+        --c-accent: 234 41 41;
 
         /* Semantic chart hues reuse the tokens above; categorical hues are their own. */
         --chart-1: rgb(var(--c-primary-600));
@@ -44,6 +48,9 @@
 
     /* Brand ramp is constant; only status + categorical chart hues shift for dark. */
     .dark {
+        /* Dekordom theme: the slate primary is too dark for chart marks on graphite. */
+        --chart-1: rgb(var(--c-primary-400));
+
         --c-success: 52 211 153;
         --c-warning: 251 191 36;
         --c-danger: 248 113 113;
@@ -1153,4 +1160,16 @@ body.unsaved-bar-open .ap-launcher {
 .unsaved-bar-leave-to {
     transform: translateY(100%);
     opacity: 0;
+}
+
+/* Dekordom theme (UI.1): brand-red marker on the active menu item. */
+@layer components {
+    #unopim-sidebar [data-menu-item].active > a {
+        box-shadow: inset 3px 0 0 rgb(var(--c-accent));
+    }
+
+    /* Page-load bar: colour is inline in plugins/navigation.js. */
+    #ajax-nav-progress {
+        background: rgb(var(--c-accent)) !important;
+    }
 }

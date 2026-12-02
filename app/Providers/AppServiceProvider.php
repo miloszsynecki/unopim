@@ -24,6 +24,12 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->configureParallelTesting();
+
+        // Dekordom theme (UI.1): no UnoPim cloud/upgrade promos for staff. Upgrades
+        // follow upstream release tags (docs/deploy.md, "Updating UnoPim").
+        if (! $this->app->runningUnitTests()) {
+            config(['help.banners' => []]);
+        }
     }
 
     /**

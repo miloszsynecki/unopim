@@ -16,7 +16,7 @@
     <div style="margin-bottom: 60px;">
         <a
             href="{{ route('admin.reset_password.create', $token) }}"
-            style="display: inline-block;font-family: 'Inter', Arial, sans-serif;padding: 12px 32px;border-radius: 6px;background: #7C3AED;border: 1px solid #6D28D9;color: #F9FAFB;text-decoration: none;font-weight: 600;font-size: 14px;line-height: 20px;"
+            style="display: inline-block;font-family: 'Inter', Arial, sans-serif;padding: 12px 32px;border-radius: 6px;background: #2D4156;border: 1px solid #233447;color: #F9FAFB;text-decoration: none;font-weight: 600;font-size: 14px;line-height: 20px;"
         >
             @lang('admin::app.emails.admin.forgot-password.reset-password')
         </a>

@@ -17,7 +17,7 @@
                 <!-- Legend -->
                 <div class="flex items-center gap-4 mb-3">
                     <div class="flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-sm bg-primary"></span>
+                        <span class="w-3 h-3 rounded-sm bg-primary dark:bg-primary-400"></span>
                         <span class="text-xs text-zinc-600 dark:text-slate-400">
                             @lang('admin::app.dashboard.index.legend-created')
                         </span>
@@ -62,7 +62,7 @@
                             <!-- Created Bar -->
                             <div
                                 class="flex-1 max-w-[20px] rounded-t-md transition-all duration-700 ease-out"
-                                :class="created[date] > 0 ? 'bg-primary' : 'bg-gray-100'"
+                                :class="created[date] > 0 ? 'bg-primary dark:bg-primary-400' : 'bg-gray-100'"
                                 :style="{ height: getBarHeight(created[date]) + 'px' }"
                             ></div>
 
