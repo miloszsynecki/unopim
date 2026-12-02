@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Nenhum Registro Disponível.',
                 'no-records-filtered'  => 'Nenhum registo corresponde aos filtros aplicados.',
                 'thumbnail'            => 'Miniatura',
+                'variants'             => 'Variantes',
             ],
             'manage-columns' => [
                 'title'             => 'Gerir colunas',

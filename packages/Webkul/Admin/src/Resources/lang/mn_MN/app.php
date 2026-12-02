@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Бичлэг байхгүй байна.',
                 'no-records-filtered'  => 'Хэрэглэсэн шүүлтүүрт тохирох бичлэг олдсонгүй.',
                 'thumbnail'            => 'Жижиг зураг',
+                'variants'             => 'Хувилбарууд',
             ],
             'manage-columns' => [
                 'title'             => 'Багануудыг удирдах',

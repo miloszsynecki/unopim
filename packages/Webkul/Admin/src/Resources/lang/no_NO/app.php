@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => 'Ingen oppføringer tilgjengelig.',
                 'no-records-filtered'  => 'Ingen poster samsvarer med filtrene du har brukt.',
                 'thumbnail'            => 'Miniatyr',
+                'variants'             => 'Varianter',
             ],
             'manage-columns' => [
                 'title'             => 'Administrer kolonner',

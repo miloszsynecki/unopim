@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'Ei tallenteita saatavilla.',
                 'no-records-filtered'  => 'Mikään tietue ei vastaa käytettyjä suodattimia.',
                 'thumbnail'            => 'Pikkukuva',
+                'variants'             => 'Variantit',
             ],
             'manage-columns' => [
                 'title'             => 'Hallitse sarakkeita',

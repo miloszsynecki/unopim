@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => '利用可能なレコードはありません。',
                 'no-records-filtered'  => '適用したフィルターに一致するレコードはありません。',
                 'thumbnail'            => 'サムネイル',
+                'variants'             => 'バリエーション',
             ],
             'manage-columns' => [
                 'title'             => '列の管理',

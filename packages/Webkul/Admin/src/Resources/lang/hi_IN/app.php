@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'कोई रिकॉर्ड उपलब्ध नहीं है।',
                 'no-records-filtered'  => 'लागू किए गए फ़िल्टर से कोई रिकॉर्ड मेल नहीं खाता।',
                 'thumbnail'            => 'थंबनेल',
+                'variants'             => 'वेरिएंट',
             ],
             'manage-columns' => [
                 'title'             => 'कॉलम प्रबंधित करें',

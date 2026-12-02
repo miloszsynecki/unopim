@@ -2761,6 +2761,7 @@ return [
                 'no-records-available' => '無可用記錄。',
                 'no-records-filtered'  => '沒有符合所選篩選條件的記錄。',
                 'thumbnail'            => '縮圖',
+                'variants'             => '變體',
             ],
             'manage-columns' => [
                 'title'             => '管理列',

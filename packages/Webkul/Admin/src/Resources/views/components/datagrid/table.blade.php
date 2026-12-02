@@ -143,9 +143,9 @@
                         <template v-if="$parent.available.records.length">
                             <div
                                 class="row grid gap-2.5 items-center px-4 py-4 border-b dark:border-cherry-800 text-gray-600 dark:text-gray-300 transition-all"
-                                v-for="record in $parent.available.records"
+                                v-for="record in rows"
                                 :key="record[$parent.available.meta.primary_column]"
-                                :class="{'cursor-pointer hover:bg-primary-50 hover:bg-opacity-30 dark:hover:bg-cherry-800': isRowEditable(record)}"
+                                :class="{'cursor-pointer hover:bg-primary-50 hover:bg-opacity-30 dark:hover:bg-cherry-800': isRowEditable(record), 'bg-gray-50 dark:bg-cherry-900': record.is_expanded_variant}"
                                 :style="`grid-template-columns: repeat(${gridsCount}, minmax(80px, 1fr))`"
                                 @click="handleRowClick($event, record)"
                             >
@@ -232,6 +232,21 @@
                                     :class="{'mr-[-15px]': $parent.available.actions.length > 2 }"
                                     @click.stop
                                 >
+                                    <!-- Variants toggle (product grid): loads the parent's variants below it -->
+                                    <button
+                                        type="button"
+                                        class="flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-1 text-xs text-gray-600 hover:bg-primary-100 dark:border-cherry-800 dark:text-gray-300 dark:hover:bg-gray-800"
+                                        v-if="record.variants_count && ! record.is_expanded_variant"
+                                        @click="toggleVariants(record)"
+                                    >
+                                        @lang('admin::app.components.datagrid.table.variants'): @{{ record.variants_count }}
+
+                                        <span
+                                            class="text-base"
+                                            :class="variants[record[$parent.available.meta.primary_column]] ? 'icon-chevron-up' : 'icon-chevron-down'"
+                                        ></span>
+                                    </button>
+
                                     <p
                                         class="text-gray-600 dark:text-gray-300"
                                         v-if="$parent.available.actions.length"
@@ -283,7 +298,26 @@
         app.component('v-datagrid-table', {
             template: '#v-datagrid-table-template',
 
+            data() {
+                return {
+                    // primary key => loaded variant rows of an expanded parent
+                    variants: {},
+                };
+            },
+
+            watch: {
+                '$parent.available.records'() {
+                    this.variants = {};
+                },
+            },
+
             computed: {
+                rows() {
+                    const key = this.$parent.available.meta.primary_column;
+
+                    return this.$parent.available.records.flatMap(record => [record, ...(this.variants[record[key]] ?? [])]);
+                },
+
                 visibleColumns() {
                     return this.$parent.available.columns.filter(c => c.visible !== false);
                 },
@@ -304,6 +338,27 @@
             },
 
             methods: {
+                toggleVariants(record) {
+                    const id = record[this.$parent.available.meta.primary_column];
+
+                    if (this.variants[id]) {
+                        delete this.variants[id];
+
+                        return;
+                    }
+
+                    // ponytail: one level and the first 100 variants; deeper structures open the parent.
+                    this.$axios.get(this.$parent.src, {
+                        params: {
+                            ...this.$parent.queryParams(),
+                            filters: { parent: [record.sku] },
+                            pagination: { page: 1, per_page: 100 },
+                        },
+                    }).then(response => {
+                        this.variants[id] = response.data.records.map(variant => ({ ...variant, is_expanded_variant: true }));
+                    });
+                },
+
                 isRowEditable(record) {
                     return (record.actions ?? []).some(action => action.index === 'edit');
                 },

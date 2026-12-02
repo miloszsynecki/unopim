@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'No hay registros disponibles.',
                 'no-records-filtered'  => 'Cap registre coincideix amb els filtres aplicats.',
                 'thumbnail'            => 'Miniatura',
+                'variants'             => 'Variants',
             ],
             'manage-columns' => [
                 'title'             => 'Gérer les colonnes',

@@ -2758,6 +2758,7 @@ return [
                 'no-records-available' => 'Ingen poster tilgængelige.',
                 'no-records-filtered'  => 'Ingen poster matcher de anvendte filtre.',
                 'thumbnail'            => 'Miniature',
+                'variants'             => 'Varianter',
             ],
             'manage-columns' => [
                 'title'             => 'Administrer kolonner',

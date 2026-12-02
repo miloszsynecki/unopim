@@ -503,6 +503,37 @@ class ProductDataGrid extends DataGrid implements ExportableInterface
     }
 
     /**
+     * Filters that narrow the list without looking for a particular product:
+     * with only these applied, variants stay folded under their parent row.
+     */
+    protected const FOLDING_FILTERS = ['channel', 'locale', 'type', 'attribute_family', 'status', 'categories', 'created_at', 'updated_at', 'completeness'];
+
+    protected bool $foldVariants = false;
+
+    /**
+     * {@inheritdoc}
+     *
+     * The list shows parents and standalone products; a parent row loads its
+     * variants on demand (`filters[parent]`). Searching or filtering by a
+     * product property (SKU, EAN, parent, ...) lists matching variants too.
+     * Exports keep every product.
+     */
+    public function validatedRequest(): array
+    {
+        $params = parent::validatedRequest();
+
+        $applied = array_filter($params['filters'] ?? [], fn ($value) => $value !== null && $value !== '' && $value !== []);
+
+        if (empty($params['export']) && empty($params['productIds']) && array_diff(array_keys($applied), self::FOLDING_FILTERS) === []) {
+            $params['filters'] = $applied + ['variants' => 'folded'];
+
+            $this->foldVariants = true;
+        }
+
+        return $params;
+    }
+
+    /**
      * Process request.
      */
     public function processRequest(): void
@@ -717,6 +748,12 @@ class ProductDataGrid extends DataGrid implements ExportableInterface
 
             if ($attribute === 'all') {
                 $queryBuilder->applySkuOrUnfilteredFilter(['sku', 'name'], FilterOperators::WILDCARD, $value, $context);
+
+                continue;
+            }
+
+            if ($attribute === 'variants') {
+                $this->applyFilterValue($queryBuilder, 'parent', null, FilterOperators::IS_NULL, $context);
 
                 continue;
             }
@@ -1122,6 +1159,8 @@ class ProductDataGrid extends DataGrid implements ExportableInterface
 
         $mergedValuesByProductId = $this->resolveMergedValuesForPage($paginator['data']);
 
+        $variantCounts = $this->foldVariants ? $this->variantCounts($paginator['data']) : [];
+
         foreach ($paginator['data'] as $record) {
             $record = $this->sanitizeRow($record);
 
@@ -1138,6 +1177,8 @@ class ProductDataGrid extends DataGrid implements ExportableInterface
             }
 
             $this->processRawValues($record, $mergedValuesByProductId[$record->product_id] ?? null);
+
+            $record->variants_count = $variantCounts[$record->product_id] ?? 0;
 
             unset($record->parent_id);
 
@@ -1184,6 +1225,29 @@ class ProductDataGrid extends DataGrid implements ExportableInterface
                 ],
             ],
         ];
+    }
+
+    /**
+     * Number of direct variants per configurable row on the page, for the
+     * expandable "Variants: n" toggle.
+     *
+     * @return array<int, int>
+     */
+    protected function variantCounts(iterable $records): array
+    {
+        $ids = collect($records)->where('type', 'configurable')->pluck('product_id')->all();
+
+        if (empty($ids)) {
+            return [];
+        }
+
+        return DB::table('products')
+            ->whereIn('parent_id', $ids)
+            ->groupBy('parent_id')
+            ->selectRaw('parent_id, count(*) as aggregate')
+            ->pluck('aggregate', 'parent_id')
+            ->map(fn ($count) => (int) $count)
+            ->all();
     }
 
     /**
