@@ -53,7 +53,11 @@ jobs:
           persist-credentials: false
 
       - name: Put pim-hub where composer expects it (../pim-hub)
-        run: mv pim-hub-src ../pim-hub
+        run: |
+          mv pim-hub-src ../pim-hub
+          # The connector's built admin assets, as web.Dockerfile publishes them.
+          mkdir -p public/themes/prestashop
+          cp -R ../pim-hub/packages/prestashop/publishable/. public/themes/prestashop/
 
       - name: Setup PHP
         uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
