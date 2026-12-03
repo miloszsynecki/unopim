@@ -14,7 +14,10 @@ it('seeds every demo import profile with a sample file on the private disk', fun
 
     (new DemoJobSeeder)->run();
 
-    $imports = JobInstances::query()->where('type', 'import')->get();
+    // Only importers that ship a sample: API-pull importers (e.g. the PrestaShop
+    // connector) have no file, and the seeder rightly leaves theirs null.
+    $imports = JobInstances::query()->where('type', 'import')->get()
+        ->filter(fn ($import) => config("importers.{$import->entity_type}.sample_path"));
 
     expect($imports)->not->toBeEmpty();
 
