@@ -276,6 +276,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Alle velden tonen',
+                    'show-filled' => 'Alleen ingevulde velden tonen',
+                    'show-empty'  => '+ :count lege velden — tonen',
+                ],
+
                 'navigation' => 'Productnavigatie',
                 'preview'    => 'Voorbeeld',
                 'remove'     => 'Verwijderen',

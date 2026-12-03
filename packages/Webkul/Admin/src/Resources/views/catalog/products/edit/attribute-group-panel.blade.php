@@ -9,6 +9,22 @@
 
     $customAttributes->loadMissing('translations');
 
+    /*
+     * M2.13: by default a group shows only filled fields, plus empty ones that are
+     * required for completeness or are variant axes. Hidden fields are always empty,
+     * so saving can't lose a value. The choice is a browser cookie (unencrypted,
+     * a UI preference, not a secret).
+     */
+    $showAllFields = (request()->cookie('pim_product_fields') ?? config('app.product_fields_default')) === 'all';
+    $keepField = fn ($attribute) => ! blank($attribute->getValueFromProductValues($product->values ?? [], $currentChannel->code, $currentLocale->code))
+        || isset(($requiredAttributes ?? [])[$attribute->id])
+        || ($product?->parent && $product->parent->super_attributes->contains('code', $attribute->code));
+    $hiddenEmptyCount = $showAllFields ? 0 : $customAttributes->reject($keepField)->count();
+
+    if (! $showAllFields) {
+        $customAttributes = $customAttributes->filter($keepField)->values();
+    }
+
     // Only checkbox renders every option; select/multiselect resolve selected labels on demand.
     $customAttributes->where('type', 'checkbox')->loadMissing('options.translations');
 
@@ -18,7 +34,7 @@
 
 {!! view_render_event('unopim.admin.catalog.product.edit.form.column_before', ['product' => $product]) !!}
 
-@if (count($customAttributes))
+@if (count($customAttributes) || $hiddenEmptyCount)
     <div
         class="flex flex-col gap-2"
         data-attribute-group="{{ $group->code }}"
@@ -51,6 +67,16 @@
                     fieldsWrapper="values"
                 >
                 </x-admin::products.dynamic-attribute-fields>
+
+                @if ($hiddenEmptyCount)
+                    <button
+                        type="button"
+                        class="mt-2 text-sm text-blue-800 dark:text-blue-300 hover:underline"
+                        onclick="document.cookie = 'pim_product_fields=all; path=/; max-age=31536000; SameSite=Lax'; location.reload()"
+                    >
+                        @lang('admin::app.catalog.products.edit.fields.show-empty', ['count' => $hiddenEmptyCount])
+                    </button>
+                @endif
             </x-slot>
         </x-admin::accordion>
 
