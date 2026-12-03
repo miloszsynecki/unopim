@@ -22,7 +22,7 @@ it('renders the reset password mail aligned with the UnoPim design', function ()
         ->toContain('logo')
         ->toContain(trans('admin::app.footer.copy-right'))
         ->toContain(route('admin.reset_password.create', 'sample-token'))
-        ->toContain('#7C3AED')
+        ->toContain('#2D4156') // Dekordom theme (UI.1): graphite button
         ->toContain("'Inter'")
         ->toContain('lang="'.str_replace('_', '-', app()->getLocale()).'"')
         ->toContain('dir="ltr"')
