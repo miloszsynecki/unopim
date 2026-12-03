@@ -1,6 +1,6 @@
 <?php
 
-const EDITOR_LIGHT_SURFACE = '237 233 254';
+const EDITOR_LIGHT_SURFACE = '227 234 239'; // Dekordom theme (UI.1): slate primary-100
 
 const EDITOR_TOOLBAR_BUTTON = '.tox .tox-toolbar__group:last-child button';
 

@@ -1,0 +1,111 @@
+name: PIM Hub Tests
+
+# CC.4: composer resolves dekordom/* and unopim/prestashop from ../pim-hub/packages
+# (path repository), so the private pim-hub repo is checked out next to the fork.
+# Upstream's own workflows can't install without it; this one replaces them here.
+on:
+  push:
+    branches: [feat/orders-console]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    name: Our packages + connector + UnoPim (PostgreSQL)
+    timeout-minutes: 60
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: unopim
+          POSTGRES_PASSWORD: unopim
+          POSTGRES_DB: unopim
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U unopim"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=3
+          --tmpfs /var/lib/postgresql/data:rw,noexec,nosuid,size=600m
+
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      # Private repo (it holds the paid Presta connector): read-only token, never echoed;
+      # the runner is discarded after the job and nothing is uploaded.
+      - name: Checkout pim-hub
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: miloszsynecki/pim-hub
+          ref: main
+          token: ${{ secrets.PIMHUB_READ_TOKEN }}
+          path: pim-hub-src
+          persist-credentials: false
+
+      - name: Put pim-hub where composer expects it (../pim-hub)
+        run: |
+          mv pim-hub-src ../pim-hub
+          # The connector's built admin assets, as web.Dockerfile publishes them.
+          mkdir -p public/themes/prestashop
+          cp -R ../pim-hub/packages/prestashop/publishable/. public/themes/prestashop/
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: '8.4'
+          extensions: curl, fileinfo, gd, intl, mbstring, openssl, pdo, pdo_pgsql, tokenizer, zip
+          ini-values: error_reporting=E_ALL
+          tools: composer:v2
+          coverage: none
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+        with:
+          composer-options: "--optimize-autoloader"
+
+      - name: Setting Environment
+        run: |
+          cp .env.example .env
+          sed -i "s|^\(APP_ENV=\s*\).*$|\1testing|" .env
+          sed -i "s|^\(DB_CONNECTION=\s*\).*$|\1pgsql|" .env
+          sed -i "s|^\(DB_HOST=\s*\).*$|\1127.0.0.1|" .env
+          sed -i "s|^\(DB_PORT=\s*\).*$|\15432|" .env
+          sed -i "s|^\(DB_DATABASE=\s*\).*$|\1unopim|" .env
+          sed -i "s|^\(DB_USERNAME=\s*\).*$|\1unopim|" .env
+          sed -i "s|^\(DB_PASSWORD=\s*\).*$|\1unopim|" .env
+
+      - name: Running UnoPim Installer
+        run: php artisan unopim:install --skip-env-check --skip-admin-creation --with-demo-data
+
+      - name: Our packages (vendor/dekordom/*)
+        run: vendor/bin/pest vendor/dekordom/*/tests/Feature --colors=always
+
+      # The connector's suite expects a uses() line the fork doesn't carry (docs/licenses.md).
+      - name: Presta connector (with local patches)
+        run: |
+          printf '\nrequire_once __DIR__."/../vendor/unopim/prestashop/tests/PrestashopTestCase.php";\nuses(Webkul\\Prestashop\\Tests\\PrestashopTestCase::class)->in("../vendor/unopim/prestashop/tests");\n' >> tests/Pest.php
+          # Export/ is skipped: we don't use exports (M2.4 removes them), and Webkul's export
+          # tests create attributes the demo data already has (care_instructions).
+          vendor/bin/pest $(ls -d vendor/unopim/prestashop/tests/Feature/*/ | grep -v '/Export/') --colors=always
+          git checkout tests/Pest.php
+
+      - name: UnoPim (PostgreSQL)
+        # Two halves with fresh workers, as upstream does (worker memory grows over the run).
+        # Both halves always run, so one failure doesn't hide the rest.
+        run: |
+          set +e
+          vendor/bin/pest --parallel --processes=3 --colors=always --testsuite "Api Feature Test,Core Unit Test,DataTransfer Unit Test,User Feature Test,Admin Feature Test"
+          first=$?
+          vendor/bin/pest --parallel --processes=3 --colors=always --testsuite "Installer Feature Test,ElasticSearch Feature Test,Completeness Feature Test,Product Unit Test,Product Feature Test,Attribute Unit Test,Category Unit Test,Measurement Feature Test,AiAgent Unit Test,AppUrlGuard Unit Test,Webhook Unit Test,Webhook Feature Test,AppUrlGuard Feature Test,Resource Unit Test,Resource Feature Test,Publication Feature Test,ProductPassport Feature Test"
+          second=$?
+          exit $((first || second))
