@@ -94,7 +94,9 @@ jobs:
       - name: Presta connector (with local patches)
         run: |
           printf '\nrequire_once __DIR__."/../vendor/unopim/prestashop/tests/PrestashopTestCase.php";\nuses(Webkul\\Prestashop\\Tests\\PrestashopTestCase::class)->in("../vendor/unopim/prestashop/tests");\n' >> tests/Pest.php
-          vendor/bin/pest vendor/unopim/prestashop/tests/Feature --colors=always
+          # Export/ is skipped: we don't use exports (M2.4 removes them), and Webkul's export
+          # tests create attributes the demo data already has (care_instructions).
+          vendor/bin/pest $(ls -d vendor/unopim/prestashop/tests/Feature/*/ | grep -v '/Export/') --colors=always
           git checkout tests/Pest.php
 
       - name: UnoPim (PostgreSQL)
