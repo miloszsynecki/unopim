@@ -275,6 +275,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Show all fields',
+                    'show-filled' => 'Show filled fields only',
+                    'show-empty'  => '+ :count empty fields — show',
+                ],
+
                 'navigation' => 'Nabigasyon ng produkto',
                 'preview'    => 'Preview',
                 'remove'     => 'Alisin',

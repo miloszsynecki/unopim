@@ -275,6 +275,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Show all fields',
+                    'show-filled' => 'Show filled fields only',
+                    'show-empty'  => '+ :count empty fields — show',
+                ],
+
                 'navigation' => '產品導覽',
                 'preview'    => '預覽',
                 'remove'     => '刪除',

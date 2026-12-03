@@ -276,6 +276,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Pokaż wszystkie pola',
+                    'show-filled' => 'Pokaż tylko uzupełnione pola',
+                    'show-empty'  => '+ :count pustych pól — pokaż',
+                ],
+
                 'navigation' => 'Nawigacja produktu',
                 'preview'    => 'Podgląd',
                 'remove'     => 'Usuń',

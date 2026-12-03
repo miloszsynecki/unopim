@@ -275,6 +275,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Show all fields',
+                    'show-filled' => 'Show filled fields only',
+                    'show-empty'  => '+ :count empty fields — show',
+                ],
+
                 'navigation' => 'Navigacija proizvoda',
                 'preview'    => 'Pregled',
                 'remove'     => 'Ukloni',

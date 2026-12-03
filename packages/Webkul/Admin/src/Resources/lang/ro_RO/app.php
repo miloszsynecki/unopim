@@ -276,6 +276,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Show all fields',
+                    'show-filled' => 'Show filled fields only',
+                    'show-empty'  => '+ :count empty fields — show',
+                ],
+
                 'navigation' => 'Navigare produs',
                 'preview'    => 'Previzualizează',
                 'remove'     => 'Elimină',

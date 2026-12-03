@@ -118,6 +118,21 @@
         @endphp
         <div class="flex gap-2.5 mt-3.5 max-xl:flex-wrap">
             <div class="left-column flex flex-col gap-2 flex-1 max-xl:flex-auto">
+                {{-- M2.13: filled-only view toggle (see attribute-group-panel) --}}
+                <div class="flex justify-end">
+                    @if ((request()->cookie('pim_product_fields') ?? config('app.product_fields_default')) === 'all')
+                        <button type="button" class="text-sm text-blue-800 dark:text-blue-300 hover:underline"
+                            onclick="document.cookie = 'pim_product_fields=filled; path=/; max-age=31536000; SameSite=Lax'; location.reload()">
+                            @lang('admin::app.catalog.products.edit.fields.show-filled')
+                        </button>
+                    @else
+                        <button type="button" class="text-sm text-blue-800 dark:text-blue-300 hover:underline"
+                            onclick="document.cookie = 'pim_product_fields=all; path=/; max-age=31536000; SameSite=Lax'; location.reload()">
+                            @lang('admin::app.catalog.products.edit.fields.show-all')
+                        </button>
+                    @endif
+                </div>
+
                 @php
                     $renderedAttributeCodes = [];
                 @endphp

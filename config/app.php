@@ -114,6 +114,13 @@ return [
     'locale' => env('APP_LOCALE', 'en_US'),
 
     /*
+     | Product page fields (M2.13): 'filled' shows filled fields plus required and
+     | variant ones, with a toggle for the empty rest; 'all' shows every field.
+     | A user's own choice (cookie pim_product_fields) wins.
+     */
+    'product_fields_default' => env('PRODUCT_FIELDS_DEFAULT', 'all'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Fallback Locale
     |--------------------------------------------------------------------------

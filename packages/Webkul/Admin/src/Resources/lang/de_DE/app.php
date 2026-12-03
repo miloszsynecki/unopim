@@ -275,6 +275,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Alle Felder anzeigen',
+                    'show-filled' => 'Nur ausgefüllte Felder anzeigen',
+                    'show-empty'  => '+ :count leere Felder — anzeigen',
+                ],
+
                 'navigation' => 'Produktnavigation',
                 'preview'    => 'Vorschau',
                 'remove'     => 'Entfernen',

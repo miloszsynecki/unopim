@@ -29,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) use ($toList): void {
         $middleware->trustHosts(at: fn (): array => $toList(config('app.trusted_hosts')));
 
-        $middleware->encryptCookies(except: ['sidebar_collapsed', 'dark_mode']);
+        $middleware->encryptCookies(except: ['sidebar_collapsed', 'dark_mode', 'pim_product_fields']);
         $middleware->trimStrings(except: ['current_password', 'password', 'password_confirmation']);
         $middleware->append([
             SecureHeaders::class,

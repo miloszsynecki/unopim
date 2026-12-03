@@ -276,6 +276,12 @@ return [
                 ],
             ],
             'edit' => [
+                'fields' => [
+                    'show-all'    => 'Show all fields',
+                    'show-filled' => 'Show filled fields only',
+                    'show-empty'  => '+ :count empty fields — show',
+                ],
+
                 'navigation' => '제품 탐색',
                 'preview'    => '미리 보기',
                 'remove'     => '제거',
