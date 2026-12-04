@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "21bb9651ce8b3061ca35bcf1f169634b",
+    "content-hash": "624738cb6cc654b93596fad08711bfeb",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -912,6 +912,39 @@
                 "proprietary"
             ],
             "description": "Allegro connector for UnoPim: OAuth, order events ingest, order read model.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/connect",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/connect",
+                "reference": "575500fe4fde24fdd6a724a095e2932794f0d9e8"
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Connect\\Providers\\ConnectServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Connect\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Catalogue import/export framework for UnoPim: source adapters produce normalised records, one shared writer puts them in the catalogue (PR.8).",
             "transport-options": {
                 "symlink": true,
                 "relative": true
