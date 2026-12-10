@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "624738cb6cc654b93596fad08711bfeb",
+    "content-hash": "30c0d878ec6b67bc75987c49e29edf21",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -951,6 +951,42 @@
             }
         },
         {
+            "name": "dekordom/mirakl",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/mirakl",
+                "reference": "ab9ffa9c2c1b9a8f5d3007651762fdead6fcbae5"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "ext-intl": "*",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Mirakl\\Providers\\MiraklServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Mirakl\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Mirakl connector for UnoPim: one integration for every marketplace running on Mirakl (Empik, Castorama, Leroy Merlin...).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "dekordom/orders",
             "version": "1.0.0",
             "dist": {
@@ -990,9 +1026,10 @@
             "dist": {
                 "type": "path",
                 "url": "../pim-hub/packages/presta",
-                "reference": "0deaf99ca76a5cb5464d8e4c7f7717d5e33ef5ce"
+                "reference": "095606af434fb557eb343183817be074d2bab083"
             },
             "require": {
+                "dekordom/connect": "^1.0",
                 "dekordom/orders": "^1.0",
                 "dekordom/shipping": "^1.0",
                 "php": "^8.4"
@@ -1025,9 +1062,10 @@
             "dist": {
                 "type": "path",
                 "url": "../pim-hub/packages/shipping",
-                "reference": "4a02248a77adf9ff417e183342bba1f39b46d654"
+                "reference": "d42c4fca6862e9983e5675f330fd4b51b29af369"
             },
             "require": {
+                "dekordom/connect": "^1.0",
                 "php": "^8.4"
             },
             "type": "library",
@@ -1058,10 +1096,11 @@
             "dist": {
                 "type": "path",
                 "url": "../pim-hub/packages/symfonia",
-                "reference": "9dcb0adc4e8286b7ea11d57c7cd5bd0c3a0d9a5f"
+                "reference": "8888d84ddcfb7c6d87373bb37fced1818e9c255e"
             },
             "require": {
                 "dekordom/orders": "^1.0",
+                "dekordom/shipping": "^1.0",
                 "php": "^8.4"
             },
             "type": "library",
