@@ -45,6 +45,8 @@
         </x-slot>
     </x-admin::page-header>
 
+    {!! view_render_event('unopim.admin.dashboard.overview.before') !!}
+
     <!-- ═══ OVERVIEW ═══ -->
 
     <!-- Catalog Overview -->

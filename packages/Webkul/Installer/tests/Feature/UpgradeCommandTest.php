@@ -60,9 +60,14 @@ function runUpgradeStep(string $command): void
      * `runStep` delegates to Command::call, which resolves the child command
      * through the console application rather than the container.
      */
-    $upgrade->setApplication(
-        Closure::bind(fn () => $this->getArtisan(), app(Kernel::class), Kernel::class)()
-    );
+    $artisan = Closure::bind(fn () => $this->getArtisan(), app(Kernel::class), Kernel::class)();
+
+    // Since Laravel 13.4x the console application may exist before the test adds its closure command.
+    if (! $artisan->has($command)) {
+        $artisan->add(Artisan::all()[$command]);
+    }
+
+    $upgrade->setApplication($artisan);
 
     $output = new OutputStyle(new ArrayInput([]), new BufferedOutput);
 
