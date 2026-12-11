@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "30c0d878ec6b67bc75987c49e29edf21",
+    "content-hash": "af8cc2c49209efc1febb28fff94a7423",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -945,6 +945,41 @@
                 "proprietary"
             ],
             "description": "Catalogue import/export framework for UnoPim: source adapters produce normalised records, one shared writer puts them in the catalogue (PR.8).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/erli",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/erli",
+                "reference": "215f1baae47b27af492ea585cecd4f8bc4c8d337"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Erli\\Providers\\ErliServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Erli\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Erli connector for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
