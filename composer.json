@@ -30,7 +30,6 @@
         "dekordom/alerting": "^1.0",
         "dekordom/allegro": "^1.0",
         "dekordom/connect": "^1.0",
-        "dekordom/erli": "^1.0",
         "dekordom/mirakl": "^1.0",
         "dekordom/orders": "^1.0",
         "dekordom/presta": "^1.0",
