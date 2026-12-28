@@ -13,11 +13,9 @@
 	<div class="flex justify-center items-center h-[100vh] bg-primary-50 dark:bg-cherry-800">
         <div class="flex gap-5 items-center max-w-[900px]">
             <div class="w-full">
-                <img
-                    src="{{ unopim_asset('images/logo.svg') }}"
-                    class="mb-6"
-                    alt="{{ config('app.name') }}"
-                >
+                <div class="mb-6">
+                    <x-admin::brand-logo />
+                </div>
 
 				<div class="text-[38px] text-gray-800 dark:text-white font-bold">
                     @lang("admin::app.errors.{$errorCode}.title")

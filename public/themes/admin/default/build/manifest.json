@@ -239,7 +239,7 @@
     "src": "node_modules/@fontsource/inter/files/inter-vietnamese-700-normal.woff2"
   },
   "src/Resources/assets/css/app.css": {
-    "file": "assets/app-BDDxy1Ow.css",
+    "file": "assets/app-D_SAw4Gl.css",
     "src": "src/Resources/assets/css/app.css",
     "isEntry": true
   },
@@ -248,7 +248,7 @@
     "src": "src/Resources/assets/fonts/unopim-admin.woff"
   },
   "src/Resources/assets/images/dark_logo.svg": {
-    "file": "assets/dark_logo-CLOlhsDF.svg",
+    "file": "assets/dark_logo-cMgJXetJ.svg",
     "src": "src/Resources/assets/images/dark_logo.svg"
   },
   "src/Resources/assets/images/error.svg": {
@@ -256,7 +256,7 @@
     "src": "src/Resources/assets/images/error.svg"
   },
   "src/Resources/assets/images/favicon.svg": {
-    "file": "assets/favicon-C-HMEW8l.svg",
+    "file": "assets/favicon-D9CGOVZs.svg",
     "src": "src/Resources/assets/images/favicon.svg"
   },
   "src/Resources/assets/images/icon-add-product.svg": {
@@ -296,7 +296,7 @@
     "src": "src/Resources/assets/images/icon-products.svg"
   },
   "src/Resources/assets/images/logo.svg": {
-    "file": "assets/logo-BRkr52Us.svg",
+    "file": "assets/logo-NUntURwV.svg",
     "src": "src/Resources/assets/images/logo.svg"
   },
   "src/Resources/assets/images/placeholder.svg": {
@@ -332,7 +332,7 @@
     "src": "src/Resources/assets/images/spinner.svg"
   },
   "src/Resources/assets/images/square-logo.svg": {
-    "file": "assets/favicon-C-HMEW8l.svg",
+    "file": "assets/favicon-D9CGOVZs.svg",
     "src": "src/Resources/assets/images/favicon.svg"
   },
   "src/Resources/assets/js/app.js": {
