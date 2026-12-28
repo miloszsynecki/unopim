@@ -39,7 +39,7 @@ module.exports = {
 
         extend: {
             colors: {
-                // Dekordom theme (UI.1): graphite surfaces + slate ramp (was violet).
+                // Default theme (UI.1): graphite surfaces + slate ramp (was violet).
                 cherry: {
                     600: '#3A3D46',
                     700: '#2A2C33',

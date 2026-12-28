@@ -11,7 +11,7 @@
 
 /* Design tokens: single source for brand + status colour. R G B channels so
    `/opacity` modifiers work. Re-skin by overriding a token, e.g. --c-primary-600.
-   Dekordom theme (UI.1): graphite/slate ramp from dywania.pl, brand red as accent. */
+   Default theme (UI.1): graphite/slate ramp, blue accent. An install sets its own colours in Marka. */
 @layer base {
     :root {
         --c-primary-50: 240 244 247;
@@ -30,8 +30,8 @@
         --c-danger: 239 68 68;
         --c-info: 12 140 233;
 
-        /* Dekordom brand red (logo, dywania.pl): accents only, never actions. */
-        --c-accent: 234 41 41;
+        /* Accents only, never actions. */
+        --c-accent: 12 140 233;
 
         /* Semantic chart hues reuse the tokens above; categorical hues are their own. */
         --chart-1: rgb(var(--c-primary-600));
@@ -48,7 +48,7 @@
 
     /* Brand ramp is constant; only status + categorical chart hues shift for dark. */
     .dark {
-        /* Dekordom theme: the slate primary is too dark for chart marks on graphite. */
+        /* The slate primary is too dark for chart marks on graphite. */
         --chart-1: rgb(var(--c-primary-400));
 
         --c-success: 52 211 153;
@@ -1162,7 +1162,7 @@ body.unsaved-bar-open .ap-launcher {
     opacity: 0;
 }
 
-/* Dekordom theme (UI.1): brand-red marker on the active menu item. */
+/* UI.1: accent marker on the active menu item. */
 @layer components {
     #unopim-sidebar [data-menu-item].active > a {
         box-shadow: inset 3px 0 0 rgb(var(--c-accent));
