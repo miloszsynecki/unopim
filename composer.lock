@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6b7d10902711e75007766456561afe23",
+    "content-hash": "a9967fd7bd1ac3c0aa4ff05bea16e91b",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -1156,6 +1156,41 @@
                 "proprietary"
             ],
             "description": "Mirakl connector for UnoPim: one integration for every marketplace running on Mirakl (Empik, Castorama, Leroy Merlin...).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/olx",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/olx",
+                "reference": "ab6b5b8fc8ce127bf0fbd7919c33748dafffcec7"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Olx\\Providers\\OlxServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Olx\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "OLX connector for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true

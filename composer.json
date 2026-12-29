@@ -36,6 +36,7 @@
         "dekordom/erli": "^1.0",
         "dekordom/kaufland": "^1.0",
         "dekordom/mirakl": "^1.0",
+        "dekordom/olx": "^1.0",
         "dekordom/orders": "^1.0",
         "dekordom/presta": "^1.0",
         "dekordom/shipping": "^1.0",
