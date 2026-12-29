@@ -38,6 +38,7 @@
         "dekordom/presta": "^1.0",
         "dekordom/shipping": "^1.0",
         "dekordom/symfonia": "^1.0",
+        "dekordom/temu": "^1.0",
         "diglactic/laravel-breadcrumbs": "^10.0",
         "elasticsearch/elasticsearch": "^8.17",
         "enshrined/svg-sanitize": "^1.0.0",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "06fbdda515d26e9d358d38c7274b9030",
+    "content-hash": "a6bf62ed5b846c3d19552318a0a501f1",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -1225,6 +1225,41 @@
                 "proprietary"
             ],
             "description": "Symfonia ERP Handel WebAPI client for UnoPim: session, goods, stock, contractors, documents.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/temu",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/temu",
+                "reference": "080a91afc63264dbc2b746d0ed6e787951cadff0"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Temu\\Providers\\TemuServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Temu\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Temu connector for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
