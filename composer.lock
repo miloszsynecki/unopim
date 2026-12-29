@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "36cc6eefad29b6a9ae5c8736306092ff",
+    "content-hash": "06fbdda515d26e9d358d38c7274b9030",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -945,6 +945,41 @@
                 "proprietary"
             ],
             "description": "Catalogue import/export framework for UnoPim: source adapters produce normalised records, one shared writer puts them in the catalogue (PR.8).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/emag",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/emag",
+                "reference": "bb637135d993d542d5f9614c90c3e5e390e1a97e"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Emag\\Providers\\EmagServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Emag\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "eMAG connector for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
