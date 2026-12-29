@@ -49,6 +49,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     git \
     unzip \
+    qpdf \
     gosu \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
