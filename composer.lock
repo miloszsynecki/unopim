@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a6bf62ed5b846c3d19552318a0a501f1",
+    "content-hash": "62b4ad7d77b7365b5a179aa6be37161f",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -945,6 +945,41 @@
                 "proprietary"
             ],
             "description": "Catalogue import/export framework for UnoPim: source adapters produce normalised records, one shared writer puts them in the catalogue (PR.8).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/ebay",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/ebay",
+                "reference": "3fb5fe205330c995c2e8d587601e098520f898d2"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Ebay\\Providers\\EbayServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Ebay\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "eBay connector for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
