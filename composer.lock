@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a9967fd7bd1ac3c0aa4ff05bea16e91b",
+    "content-hash": "9a2aea73f5e26bb133367ecce7b9cd61",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -947,6 +947,41 @@
                 "proprietary"
             ],
             "description": "Amazon connector for UnoPim.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/ceneo",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/ceneo",
+                "reference": "a499e9217e9599b5c4ac49a757bb51b0ec60e2ea"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Ceneo\\Providers\\CeneoServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Ceneo\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Ceneo offer file for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
