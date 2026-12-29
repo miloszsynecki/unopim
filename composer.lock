@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "62b4ad7d77b7365b5a179aa6be37161f",
+    "content-hash": "6b7d10902711e75007766456561afe23",
     "packages": [
         {
             "name": "astrotomic/laravel-translatable",
@@ -912,6 +912,41 @@
                 "proprietary"
             ],
             "description": "Allegro connector for UnoPim: OAuth, order events ingest, order read model.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "dekordom/amazon",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "../pim-hub/packages/amazon",
+                "reference": "a9a74167b2eb3cb15d76fc0cc583a9837ef78d53"
+            },
+            "require": {
+                "dekordom/connect": "^1.0",
+                "dekordom/orders": "^1.0",
+                "php": "^8.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Dekordom\\Amazon\\Providers\\AmazonServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Dekordom\\Amazon\\": "src"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Amazon connector for UnoPim.",
             "transport-options": {
                 "symlink": true,
                 "relative": true

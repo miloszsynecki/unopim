@@ -29,6 +29,7 @@
         "barryvdh/laravel-dompdf": "^2.0.0|^3.0",
         "dekordom/alerting": "^1.0",
         "dekordom/allegro": "^1.0",
+        "dekordom/amazon": "^1.0",
         "dekordom/connect": "^1.0",
         "dekordom/ebay": "^1.0",
         "dekordom/emag": "^1.0",
