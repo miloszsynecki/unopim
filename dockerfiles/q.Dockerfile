@@ -24,6 +24,13 @@ COPY packages/ packages/
 COPY --from=pimhub packages/ /pim-hub/packages/
 # Dev symlinks them (composer.json "symlink": true); an image must copy instead.
 RUN sed -i 's/"symlink": *true/"symlink": false/' composer.json composer.lock
+# The bought PrestaShop connector must not ship to other clients (pim-hub docs/licenses.md):
+# WEBKUL_PRESTASHOP=0 builds without it, and the catalogue comes from dekordom/presta.
+ARG WEBKUL_PRESTASHOP=1
+RUN if [ "$WEBKUL_PRESTASHOP" != 1 ]; then \
+        composer remove unopim/prestashop --no-install --no-scripts --no-interaction --ignore-platform-reqs \
+        && rm -rf /pim-hub/packages/prestashop; \
+    fi
 RUN composer install \
     --no-dev \
     --no-interaction \
